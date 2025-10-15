@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Courses</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <%- include('partials/header') %>
+    <div class="container">
+      <h1>Available Courses</h1>
+      <table>
+        <thead>
+          <tr><th>Code</th><th>Title</th><th>Seats</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          <% courses.forEach((c) => { %>
+            <tr>
+              <td><%= c.code %></td>
+              <td><%= c.title %></td>
+              <td><%= c.seats %></td>
+              <td>
+                <% if (registeredCourseIds.has(c._id.toString())) { %>
+                  <form method="post" action="/courses/<%= c._id %>/drop">
+                    <button type="submit">Drop</button>
+                  </form>
+                <% } else { %>
+                  <form method="post" action="/courses/<%= c._id %>/register">
+                    <button type="submit">Register</button>
+                  </form>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>
