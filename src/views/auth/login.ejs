@@ -1,0 +1,12 @@
+<% const pageTitle = 'Login'; %>
+<%- include('../partials/layout', { title: pageTitle, body: (function(){ /* ejs */ %>
+  <h1>Login</h1>
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert"><%= error %></div>
+  <% } %>
+  <form method="post" action="/login" class="card">
+    <label>Email<input type="email" name="email" required /></label>
+    <label>Password<input type="password" name="password" required /></label>
+    <button type="submit">Login</button>
+  </form>
+<% /* ejs */ return '' })() }) %>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title || 'Course Registration' %></title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a class="brand" href="/">CourseReg</a>
+      <ul>
+        <% if (currentUser) { %>
+        <li><a href="/courses">Courses</a></li>
+        <li><a href="/courses/my">My registrations</a></li>
+        <li>
+          <form method="post" action="/logout">
+            <button type="submit">Logout (<%= currentUser.name %>)</button>
+          </form>
+        </li>
+        <% } else { %>
+        <li><a href="/login">Login</a></li>
+        <% } %>
+      </ul>
+    </div>
+  </nav>
+  <main class="container">
+    <%- body %>
+  </main>
+</body>
+</html>
