@@ -1,0 +1,9 @@
+<% const pageTitle = 'My Registrations'; %>
+<%- include('../partials/layout', { title: pageTitle, body: (function(){ /* ejs */ %>
+  <h1>My Registrations</h1>
+  <ul class="list">
+    <% registrations.forEach(r => { %>
+      <li><%= r.course.code %> - <%= r.course.title %></li>
+    <% }) %>
+  </ul>
+<% /* ejs */ return '' })() }) %>

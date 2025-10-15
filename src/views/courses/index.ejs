@@ -1,0 +1,25 @@
+<% const pageTitle = 'Courses'; %>
+<%- include('../partials/layout', { title: pageTitle, body: (function(){ /* ejs */ %>
+  <h1>Available Courses</h1>
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert"><%= error %></div>
+  <% } %>
+  <table class="table">
+    <thead><tr><th>Code</th><th>Title</th><th>Seats</th><th></th></tr></thead>
+    <tbody>
+      <% courses.forEach(c => { %>
+        <tr>
+          <td><%= c.code %></td>
+          <td><%= c.title %></td>
+          <td><%= c.seats %></td>
+          <td>
+            <form method="post" action="/courses/register">
+              <input type="hidden" name="courseId" value="<%= c._id %>"/>
+              <button type="submit">Register</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% /* ejs */ return '' })() }) %>

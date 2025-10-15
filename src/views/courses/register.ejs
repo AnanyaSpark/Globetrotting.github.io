@@ -1,0 +1,8 @@
+<% const pageTitle = 'Register for a Course'; %>
+<%- include('../partials/layout', { title: pageTitle, body: (function(){ /* ejs */ %>
+  <h1>Register</h1>
+  <form method="post" action="/courses/register" class="card">
+    <label>Course ID<input type="text" name="courseId" required /></label>
+    <button type="submit">Register</button>
+  </form>
+<% /* ejs */ return '' })() }) %>
