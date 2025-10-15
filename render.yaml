@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: course-app
+    env: node
+    plan: free
+    autoDeploy: true
+    buildCommand: npm ci && npm run seed
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 18
+      - key: MONGODB_URI
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true

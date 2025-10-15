@@ -1,0 +1,5 @@
+{
+  "watch": false,
+  "ext": "js,json,ejs",
+  "ignore": ["node_modules", "src/views\/.+\.ejs"]
+}
